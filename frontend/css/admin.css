@@ -1,0 +1,73 @@
+/* =========================================
+   СТРАНИЦА: АДМИНИСТРАЦИЯ / СПРАВКИ
+========================================= */
+.admin-page-content {
+    padding: 40px 50px 80px 50px;
+    max-width: 1000px;
+    margin: 0 auto;
+    width: 100%;
+}
+
+.admin-panel {
+    background-color: #25164d;
+    border-radius: 10px;
+    padding: 30px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.4);
+}
+
+.admin-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    padding-bottom: 20px;
+}
+
+    .admin-header h2 {
+        color: #ffffff;
+        font-size: 24px;
+        font-weight: normal;
+        margin: 0;
+    }
+
+/* Стил за таблицата със справки */
+.report-table {
+    width: 100%;
+    border-collapse: collapse;
+    color: #c5c3d4;
+    font-size: 15px;
+}
+
+    .report-table th, .report-table td {
+        padding: 15px;
+        text-align: left;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    }
+
+    .report-table th {
+        color: #8c86a1;
+        font-weight: normal;
+        text-transform: uppercase;
+        font-size: 13px;
+        letter-spacing: 1px;
+    }
+
+    .report-table tr {
+        transition: background-color 0.3s;
+    }
+
+        .report-table tr:hover {
+            background-color: #1f1137; /* Леко просветляване при посочване */
+        }
+
+/* Бадж за броя билети */
+.ticket-badge {
+    background-color: #2a4393;
+    color: #ffffff;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: bold;
+    display: inline-block;
+}

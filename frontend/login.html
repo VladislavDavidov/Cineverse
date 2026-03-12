@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cineverse - Вход</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header>
+        <a href="index.html"><img src="photos/logo.png" class="logo" height="70px"> </a>
+        <nav>
+            <ul>
+                <li><a href="offers.html">Оферти</a></li>
+                <li><a href="imax.html">IMAX</a></li>
+                <li><a href="news.html">Новини</a></li>
+                <li><a href="program.html">Програма</a></li>
+                <li><a href="contacts.html">Контакти</a></li>
+            </ul>
+        </nav>
+        <div class="nav-actions">
+            <a href="register.html" class="btn">Регистрация</a>
+            <a href="login.html" class="btn" style="background: transparent; border: 1px solid var(--accent-blue);">Вход</a>
+            <div class="dropdown">
+                <button class="dropbtn">BG</button>
+                <div class="dropdown-content">
+                    <a href="#">EN</a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main style="display: flex; align-items: center; justify-content: center; min-height: 80vh;">
+
+        <div class="auth-container">
+            <h2 style="color: #a09eb0; font-weight: normal; letter-spacing: 1px;">ВХОД</h2>
+
+            <form id="loginForm">
+                <div class="form-group">
+                    <label style="color: #8c86a1;">Имейл:</label>
+                    <input type="email" id="loginEmail" required placeholder="Въведете имейл">
+                </div>
+
+                <div class="form-group">
+                    <label style="color: #8c86a1;">Парола:</label>
+                    <input type="password" id="loginPassword" required placeholder="Въведете парола">
+                </div>
+
+                <button type="submit" class="btn btn-full" style="margin-top: 20px;">Вход</button>
+            </form>
+
+            <p id="loginMessage" style="text-align:center; margin-top:15px; font-size: 14px;"></p>
+
+            <p style="text-align: center; margin-top: 20px; font-size: 14px;">
+                <a href="register.html" style="color: #a09eb0; text-decoration: none; transition: color 0.3s;">Нямате акаунт? Регистрирайте се тук</a>
+            </p>
+        </div>
+
+    </main>
+
+    <footer class="site-footer">
+        <div class="footer-container">
+
+            <div class="footer-col">
+                <h4>Contacts:</h4>
+                <p>
+                    Email:<br>
+                    cineverse@gmail.com
+                </p>
+                <p>
+                    Phone:<br>
+                    +0878389126
+                </p>
+            </div>
+
+            <div class="footer-col">
+                <h4>Socials:</h4>
+                <a href="#">
+                    <i class="fa-brands fa-facebook footer-icon"></i>
+                    Cineverse - another world
+                </a>
+                <a href="#">
+                    <i class="fa-brands fa-instagram footer-icon"></i>
+                    Cineverse_Bulgaria
+                </a>
+                <a href="#">
+                    <i class="fa-brands fa-twitter footer-icon"></i>
+                    Cineverse_experience
+                </a>
+            </div>
+
+            <div class="footer-col">
+                <h4>For us:</h4>
+                <a href="#">About us</a>
+                <a href="#">Careers</a>
+            </div>
+
+            <div class="footer-col">
+                <h4>Information:</h4>
+                <a href="#">Privacy policy</a>
+                <a href="#">Terms of Service</a>
+            </div>
+
+        </div>
+    </footer>
+
+    <script>
+        const API_URL = 'http://localhost:3000/api';
+
+        // Взимаме формата
+        const loginForm = document.getElementById('loginForm');
+
+        if (loginForm) {
+            loginForm.addEventListener('submit', async (e) => {
+                e.preventDefault(); // Това СПИРА страницата да се презареди!
+
+                const email = document.getElementById('loginEmail').value;
+                const password = document.getElementById('loginPassword').value;
+                const msg = document.getElementById('loginMessage');
+
+                msg.style.color = "white";
+                msg.innerText = "Проверка на данните...";
+
+                try {
+                    // Пращаме POST заявка към бекенда
+                    const response = await fetch(`${API_URL}/login`, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ email, password })
+                    });
+
+                    const data = await response.json();
+
+                    if (response.ok) {
+                        msg.style.color = "lime";
+                        msg.innerText = "Успешен вход! Зареждам профила...";
+
+                        // 1. Запазваме данните на потребителя
+                        localStorage.setItem('user', JSON.stringify(data.user));
+
+                        // 2. След 1 секунда го прехвърляме към началната страница
+                        setTimeout(() => {
+                            window.location.href = 'index.html';
+                        }, 1000);
+                    } else {
+                        // Показва грешката (напр. "Грешен имейл")
+                        msg.style.color = "red";
+                        msg.innerText = data.error || "Неуспешен вход.";
+                    }
+                } catch (err) {
+                    console.error("Fetch Error:", err);
+                    msg.style.color = "red";
+                    msg.innerText = "Проблем със сървъра. Проверете конзолата.";
+                }
+            });
+        }
+    </script>
+</body>
+</html>
+</body>
+</html>

@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cineverse - Регистрация</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <header>
+        <a href="index.html"><img src="photos/logo.png" class="logo" height="70px"> </a>
+        <nav>
+            <ul>
+                <li><a href="offers.html">Оферти</a></li>
+                <li><a href="imax.html">IMAX</a></li>
+                <li><a href="news.html">Новини</a></li>
+                <li><a href="program.html">Програма</a></li>
+                <li><a href="contacts.html">Контакти</a></li>
+            </ul>
+        </nav>
+        <div class="nav-actions">
+            <a href="register.html" class="btn">Регистрация</a>
+            <a href="login.html" class="btn" style="background: transparent; border: 1px solid var(--accent-blue);">Вход</a>
+            <div class="dropdown">
+                <button class="dropbtn">BG</button>
+                <div class="dropdown-content">
+                    <a href="#">EN</a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <div class="auth-container">
+            <h2>РЕГИСТРАЦИЯ</h2>
+            <form id="registerForm">
+                <div class="form-group">
+                    <label>Потребителско име:</label>
+                    <input type="text" id="username" required placeholder="Въведете потребителско име">
+                </div>
+                <div class="form-group">
+                    <label>Имейл:</label>
+                    <input type="email" id="email" required placeholder="Въведете имейл">
+                </div>
+                <div class="form-group">
+                    <label>Парола:</label>
+                    <input type="password" id="password" required placeholder="Въведете парола">
+                </div>
+                <div class="form-group">
+                    <label>Потвърдете парола:</label>
+                    <input type="password" id="confirmPassword" required placeholder="Потвърдете парола">
+                </div>
+                <button type="submit" class="btn btn-full">Регистрация</button>
+            </form>
+            <p id="regMessage" style="text-align:center; margin-top:15px; color:var(--accent-neon);"></p>
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <div class="footer-container">
+
+            <div class="footer-col">
+                <h4>Contacts:</h4>
+                <p>
+                    Email:<br>
+                    cineverse@gmail.com
+                </p>
+                <p>
+                    Phone:<br>
+                    +0878389126
+                </p>
+            </div>
+
+            <div class="footer-col">
+                <h4>Socials:</h4>
+                <a href="#">
+                    <i class="fa-brands fa-facebook footer-icon"></i>
+                    Cineverse - another world
+                </a>
+                <a href="#">
+                    <i class="fa-brands fa-instagram footer-icon"></i>
+                    Cineverse_Bulgaria
+                </a>
+                <a href="#">
+                    <i class="fa-brands fa-twitter footer-icon"></i>
+                    Cineverse_experience
+                </a>
+            </div>
+
+            <div class="footer-col">
+                <h4>For us:</h4>
+                <a href="#">About us</a>
+                <a href="#">Careers</a>
+            </div>
+
+            <div class="footer-col">
+                <h4>Information:</h4>
+                <a href="#">Privacy policy</a>
+                <a href="#">Terms of Service</a>
+            </div>
+
+        </div>
+    </footer>
+    <script src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,245 @@
+
+.movie-details-page {
+    padding: 40px 50px;
+    max-width: 1200px;
+    margin: 0 auto;
+    width: 100%;
+    display: flex;
+    gap: 40px;
+    align-items: flex-start;
+}
+
+.details-left {
+    width: 340px;
+    flex-shrink: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+}
+
+.schedule-panel {
+    background-color: #25164d;
+    border-radius: 10px;
+    padding: 25px 20px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+}
+
+    .schedule-panel h3 {
+        color: #8c86a1;
+        font-size: 18px;
+        margin-top: 0;
+        margin-bottom: 20px;
+        font-weight: normal;
+    }
+
+.panel-days {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 8px;
+    padding: 8px 10px;
+    margin-bottom: 25px;
+    background-color: rgba(0, 0, 0, 0.1);
+}
+
+    .panel-days button {
+        background: none;
+        border: none;
+        color: #8c86a1;
+        cursor: pointer;
+        font-size: 14px;
+    }
+
+    .panel-days span {
+        color: #8c86a1;
+        font-size: 13px;
+        cursor: pointer;
+    }
+
+        .panel-days span.active {
+            color: #ffffff;
+        }
+
+.hall-row {
+    display: flex;
+    align-items: center;
+    margin-bottom: 15px;
+}
+
+.hall-name {
+    width: 70px;
+    color: #8c86a1;
+    font-size: 14px;
+}
+
+.hall-times {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.time-btn-small {
+    background-color: #2a336e; 
+    color: #ffffff;
+    border: none;
+    border-radius: 6px;
+    padding: 6px 12px;
+    font-size: 13px;
+    cursor: pointer;
+    transition: background 0.3s;
+}
+
+    .time-btn-small:hover {
+        background-color: #3b82f6;
+    }
+
+.format-row {
+    display: flex;
+    align-items: center;
+    margin-top: 25px;
+}
+
+.format-label {
+    width: 70px;
+    color: #8c86a1;
+    font-size: 14px;
+}
+
+.format-select-small {
+    background-color: #2a336e;
+    color: #ffffff;
+    border: none;
+    border-radius: 6px;
+    padding: 8px 15px;
+    font-size: 14px;
+    width: 120px;
+    outline: none;
+    cursor: pointer;
+}
+
+.movie-meta-info {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.meta-row {
+    display: grid;
+    grid-template-columns: 100px 1fr;
+    gap: 10px;
+}
+
+.meta-label {
+    color: #8c86a1;
+    font-size: 14px;
+}
+
+.meta-value {
+    color: #c5c3d4;
+    font-size: 14px;
+    line-height: 1.4;
+}
+
+
+
+.details-right {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.details-title h1 {
+    font-size: 32px;
+    color: #ffffff;
+    margin: 0 0 10px 0;
+    font-weight: normal;
+}
+
+.original-title {
+    color: #8c86a1;
+    font-size: 15px;
+    margin: 0 0 15px 0;
+}
+
+.rating-info {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    color: #8c86a1;
+    font-size: 14px;
+    margin-bottom: 10px;
+}
+
+.star-icon {
+    color: #ffd700; 
+    font-size: 16px;
+}
+
+.divider {
+    color: #4a3e6e;
+}
+
+.details-description h3, .details-trailer h3 {
+    color: #a09eb0;
+    font-size: 18px;
+    font-weight: normal;
+    margin: 0 0 10px 0;
+}
+
+.details-description p {
+    color: #a09eb0;
+    font-size: 15px;
+    line-height: 1.6;
+    margin: 0 0 30px 0;
+}
+
+
+.trailer-container {
+    position: relative;
+    width: 100%;
+    max-width: 600px;
+    aspect-ratio: 16 / 9;
+    border-radius: 10px;
+    overflow: hidden;
+    cursor: pointer;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.5);
+}
+
+    .trailer-container img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform 0.3s ease;
+    }
+
+    .trailer-container:hover img {
+        transform: scale(1.02);
+    }
+
+.play-button-overlay {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 70px;
+    height: 70px;
+    background-color: rgba(255, 255, 255, 0.2);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    backdrop-filter: blur(2px);
+    transition: background-color 0.3s ease;
+}
+
+.trailer-container:hover .play-button-overlay {
+    background-color: rgba(255, 255, 255, 0.3);
+}
+
+.play-icon {
+    color: white;
+    font-size: 28px;
+    margin-left: 5px;
+}

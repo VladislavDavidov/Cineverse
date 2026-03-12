@@ -1,0 +1,98 @@
+
+.offers-hero {
+    background: linear-gradient(rgba(21, 13, 41, 0.4), rgba(21, 13, 41, 1)), url('../photos/theater.jpeg') center/cover no-repeat;
+    width: 100%;
+    padding: 100px 20px 80px 20px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+    .offers-hero h1 {
+        font-size: 42px;
+        color: #ffffff;
+        margin: 0 0 15px 0;
+        text-shadow: 0 4px 10px rgba(0,0,0,0.5);
+        font-weight: normal;
+    }
+
+    .offers-hero p {
+        font-size: 18px;
+        color: #c5c3d4;
+        max-width: 600px;
+        line-height: 1.5;
+    }
+
+.offers-page-content {
+    padding: 0 50px 60px 50px;
+    max-width: 1200px;
+    margin: 0 auto;
+    width: 100%;
+}
+
+.offers-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 35px;
+    margin-top: 20px;
+}
+
+.offer-detail-card {
+    background-color: #25164d;
+    border-radius: 10px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    text-decoration: none;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+    .offer-detail-card:hover {
+        transform: translateY(-8px);
+        box-shadow: 0 12px 25px rgba(0, 0, 0, 0.5);
+    }
+
+    .offer-detail-card img {
+        width: 100%;
+        aspect-ratio: 16 / 9;
+        object-fit: cover;
+    }
+
+.offer-card-body {
+    padding: 25px;
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+}
+
+    .offer-card-body h3 {
+        color: #ffffff;
+        font-size: 18px;
+        margin: 0 0 15px 0;
+        font-weight: normal;
+    }
+
+    .offer-card-body p {
+        color: #a09eb0;
+        font-size: 14px;
+        line-height: 1.6;
+        margin: 0 0 25px 0;
+    }
+
+.offer-action {
+    margin-top: auto;
+    color: #3b82f6;
+    font-size: 14px;
+    font-weight: bold;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    transition: color 0.3s ease;
+}
+
+.offer-detail-card:hover .offer-action {
+    color: #ffffff;
+}
