@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cineverse - Плащане</title>
+    <link rel="stylesheet" href="css/payment.css">
+</head>
+<body class="payment-body">
+
+    <header class="payment-header">
+        <h1>Payment Completion</h1>
+    </header>
+
+    <main class="payment-main">
+        <div class="payment-container">
+            <h2>Плащане на резервацията</h2>
+
+            <form id="paymentForm">
+
+                <div class="form-group">
+                    <label>Cardholder Name</label>
+                    <input type="text" id="cardName" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Card Number</label>
+                    <input type="text" id="cardNumber" maxlength="19" required>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group half-width">
+                        <label>CVV</label>
+                        <input type="password" id="cvv" maxlength="4" required>
+                    </div>
+                    <div class="form-group half-width">
+                        <label>Expiry Date</label>
+                        <input type="text" id="expiry" placeholder="MM/YY" maxlength="5" required>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>E-mail</label>
+                    <input type="email" id="email" required>
+                </div>
+
+                <div class="payment-actions">
+                    <button type="submit" class="btn-payment">Завърши плащане</button>
+                    <a href="booking.html" class="btn-cancel">Отказ</a>
+                </div>
+
+                <p id="paymentMessage" style="text-align: center; margin-top: 15px; font-size: 14px;"></p>
+            </form>
+        </div>
+    </main>
+
+    <footer class="payment-footer">
+        <p>© 2026 Cineverse. All rights reserved.</p>
+    </footer>
+
+    <script>
+        // Скрипт за симулиране на успешно плащане
+        const paymentForm = document.getElementById('paymentForm');
+
+        if (paymentForm) {
+            paymentForm.addEventListener('submit', (e) => {
+                e.preventDefault(); // Спира презареждането на страницата
+                const msg = document.getElementById('paymentMessage');
+
+                msg.style.color = "lime";
+                msg.innerText = "Обработка на плащането...";
+
+                // Симулираме забавяне от 2 секунди (все едно сървърът обработва картата)
+                setTimeout(() => {
+                    msg.innerText = "Плащането е успешно! Приятно гледане.";
+                    // След още 2 секунди връщаме потребителя в началната страница
+                    setTimeout(() => {
+                        window.location.href = 'index.html';
+                    }, 2000);
+                }, 2000);
+            });
+        }
+    </script>
+
+    <script src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cineverse - Програма</title>
+    <link rel="stylesheet" href="css/style_program.css">
+</head>
+<body>
+    <header>
+        <link rel="stylesheet" href="css/style.css">
+        <a href="index.html"><img src="photos/logo.png" class="logo" height="70px"> </a>
+        <nav>
+            <ul>
+                <li><a href="offers.html">Оферти</a></li>
+                <li><a href="imax.html">IMAX</a></li>
+                <li><a href="news.html">Новини</a></li>
+                <li><a href="program.html">Програма</a></li>
+                <li><a href="contacts.html">Контакти</a></li>
+            </ul>
+        </nav>
+        <div class="nav-actions">
+            <a href="register.html" class="btn">Регистрация</a>
+            <a href="login.html" class="btn" style="background: transparent; border: 1px solid var(--accent-blue);">Вход</a>
+            <div class="dropdown">
+                <button class="dropbtn">BG</button>
+                <div class="dropdown-content">
+                    <a href="#">EN</a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="program-page">
+        <h2 class="page-title">График на прожекциите</h2>
+
+        <div class="program-layout">
+
+            <aside class="filters-sidebar">
+                <h3>FILTER</h3>
+
+                <div class="filter-group">
+                    <label>Формат:</label>
+                    <select class="filter-select">
+                        <option>IMAX</option>
+                        <option>3D</option>
+                        <option>2D</option>
+                        <option>4DX</option>
+                    </select>
+                </div>
+
+                <div class="filter-group">
+                    <label>Жанр:</label>
+                    <select class="filter-select">
+                        <option>Драма</option>
+                        <option>Екшън</option>
+                        <option>Ужаси</option>
+                        <option>Комедия</option>
+                    </select>
+                </div>
+
+                <div class="filter-group">
+                    <label>Филм:</label>
+                    <div class="checkbox-list">
+                        <label class="checkbox-item"><input type="checkbox" checked> Майкъл</label>
+                        <label class="checkbox-item"><input type="checkbox" checked> Драмата</label>
+                        <label class="checkbox-item"><input type="checkbox"> Балканска сватба</label>
+                        <label class="checkbox-item"><input type="checkbox" checked> Проектът "Аве Ма...</label>
+                        <label class="checkbox-item"><input type="checkbox"> Мумията</label>
+                        <label class="checkbox-item"> <input type="checkbox"> Овце детективи</label>
+                    </div>
+                </div>
+            </aside>
+
+            <section class="schedule-main">
+
+                <div class="days-bar">
+                    <button class="day-arrow">&#10094;</button>
+                    <div class="days-list">
+                        <span>ПН</span>
+                        <span>ВТ</span>
+                        <span>СР</span>
+                        <span>ЧТ</span>
+                        <span>ПТ</span>
+                        <span>СБ</span>
+                        <span>НД</span>
+                        <span class="active">ДНЕС</span>
+                    </div>
+                    <button class="day-arrow">&#10095;</button>
+                </div>
+
+                <div class="schedule-card">
+                    <a href="movie_details.html"><img src="photos/michael_poster.jpg" alt="Майкъл"> </a>
+                    <div class="schedule-info">
+                        <div class="schedule-header">
+                            <h3>Майкъл</h3>
+                            <p>исторически, биографичен, драма<br>продължителност: 135 мин</p>
+                        </div>
+                        <div class="time-buttons">
+                            <a href="booking.html"><button class="btn-time">14:30</button></a>
+                            <a href="booking.html"><button class="btn-time">18:00</button></a>
+                            <a href="booking.html"><button class="btn-time">20:15</button></a>
+                            <a href="booking.html"><button class="btn-time">21:00</button></a>
+                            <a href="booking.html"><button class="btn-time">23:30</button></a>
+                        </div>
+                    </div>
+                    <div class="format-buttons">
+                        <button class="btn-format">2D</button>
+                        <button class="btn-format">3D</button>
+                        <button class="btn-format active">IMAX</button>
+                        <button class="btn-format">4DX</button>
+                    </div>
+                </div>
+
+                <div class="schedule-card">
+                    <img src="photos/ovce.jpg" alt="Овце детективи">
+                    <div class="schedule-info">
+                        <div class="schedule-header">
+                            <h3>Овце детективи</h3>
+                            <p>екшън, приключенски, мистерия<br>продължителност: 109 мин</p>
+                        </div>
+                        <div class="time-buttons">
+                            <button class="btn-time">14:30</button>
+                            <button class="btn-time">18:00</button>
+                            <button class="btn-time">20:15</button>
+                            <button class="btn-time">21:00</button>
+                            <button class="btn-time">23:30</button>
+                        </div>
+                    </div>
+                    <div class="format-buttons">
+                        <button class="btn-format">2D</button>
+                        <button class="btn-format">3D</button>
+                        <button class="btn-format active">IMAX</button>
+                        <button class="btn-format">4DX</button>
+                    </div>
+                </div>
+
+                <div class="schedule-card">
+                    <img src="photos/proklqtie.jpg" alt="Проклятието на вещицата">
+                    <div class="schedule-info">
+                        <div class="schedule-header">
+                            <h3>Проклятието на вещицата</h3>
+                            <p>ужаси<br>продължителност: 101 мин</p>
+                        </div>
+                        <div class="time-buttons">
+                            <button class="btn-time">14:30</button>
+                            <button class="btn-time">18:00</button>
+                            <button class="btn-time">20:15</button>
+                            <button class="btn-time">21:00</button>
+                            <button class="btn-time">23:30</button>
+                        </div>
+                    </div>
+                    <div class="format-buttons">
+                        <button class="btn-format">2D</button>
+                        <button class="btn-format">3D</button>
+                        <button class="btn-format active">IMAX</button>
+                        <button class="btn-format">4DX</button>
+                    </div>
+                </div>
+
+                <div class="pagination">
+                    Страница 1 от 3 &nbsp;&nbsp; <span>&#10094;</span> <span>&#10095;</span>
+                </div>
+
+            </section>
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <link rel="stylesheet" href="css/style.css">
+        <div class="footer-container">
+
+            <div class="footer-col">
+                <h4>Contacts:</h4>
+                <p>
+                    Email:<br>
+                    cineverse@gmail.com
+                </p>
+                <p>
+                    Phone:<br>
+                    +0878389126
+                </p>
+            </div>
+
+            <div class="footer-col">
+                <h4>Socials:</h4>
+                <a href="#">
+                    <i class="fa-brands fa-facebook footer-icon"></i>
+                    Cineverse - another world
+                </a>
+                <a href="#">
+                    <i class="fa-brands fa-instagram footer-icon"></i>
+                    Cineverse_Bulgaria
+                </a>
+                <a href="#">
+                    <i class="fa-brands fa-twitter footer-icon"></i>
+                    Cineverse_experience
+                </a>
+            </div>
+
+            <div class="footer-col">
+                <h4>For us:</h4>
+                <a href="#">About us</a>
+                <a href="#">Careers</a>
+            </div>
+
+            <div class="footer-col">
+                <h4>Information:</h4>
+                <a href="#">Privacy policy</a>
+                <a href="#">Terms of Service</a>
+            </div>
+
+        </div>
+    </footer>
+    <script src="js/app.js"></script>
+</body>
+</html>

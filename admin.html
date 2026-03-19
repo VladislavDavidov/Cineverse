@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cineverse - Справки</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <header>
+        <a href="index.html" class="logo">🌌 CINEVERSE</a>
+        <nav>
+            <ul>
+                <li><a href="index.html">Начало</a></li>
+                <li><a href="program.html">Програма</a></li>
+                <li><a href="admin.html" style="color: var(--accent-neon); font-weight: bold;">Админ Панел</a></li>
+            </ul>
+        </nav>
+        <div class="nav-actions">
+            <a href="index.html" class="btn" style="background: transparent; border: 1px solid #e60000; color: #e60000;">Изход</a>
+        </div>
+    </header>
+
+    <main class="admin-page-content">
+        <link rel="stylesheet" href="css/admin.css">
+        <div class="admin-panel">
+            <div class="admin-header">
+                <h2><i class="fa-solid fa-chart-bar" style="color: #3b82f6; margin-right: 10px;"></i> Справка: Най-гледани филми</h2>
+                <button class="btn" onclick="loadReport()" style="background-color: #2a336e;">
+                    <i class="fa-solid fa-rotate-right"></i> Обнови данните
+                </button>
+            </div>
+
+            <table class="report-table">
+                <thead>
+                    <tr>
+                        <th>Позиция</th>
+                        <th>Име на филма</th>
+                        <th>Продадени билети (Заети места)</th>
+                    </tr>
+                </thead>
+                <tbody id="reportData">
+                    <tr>
+                        <td colspan="3" style="text-align: center; padding: 30px;">Зареждане на данни...</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+    </main>
+
+    <script>
+        const API_URL = 'http://localhost:3000/api';
+
+        async function loadReport() {
+            const tbody = document.getElementById('reportData');
+            tbody.innerHTML = '<tr><td colspan="3" style="text-align: center; padding: 30px;">Зареждане...</td></tr>';
+
+            try {
+                // Извикваме сървъра
+                const response = await fetch(`${API_URL}/reports/most-watched`);
+                const data = await response.json();
+
+                // Изчистваме "Зареждане..."
+                tbody.innerHTML = '';
+
+                // Ако няма продажби
+                if (data.length === 0) {
+                    tbody.innerHTML = '<tr><td colspan="3" style="text-align: center; color: #a09eb0;">Няма намерени резервации в системата.</td></tr>';
+                    return;
+                }
+
+                // Генерираме ред за всеки филм
+                data.forEach((movie, index) => {
+                    const row = document.createElement('tr');
+
+                    // Добавяме икона за първо място
+                    let positionHtml = `${index + 1}`;
+                    if (index === 0) positionHtml = `<i class="fa-solid fa-trophy" style="color: #ffd700;"></i> 1`;
+
+                    row.innerHTML = `
+                            <td style="font-weight: bold;">${positionHtml}</td>
+                            <td>${movie.movie_title}</td>
+                            <td><span class="ticket-badge">${movie.tickets_sold} бр.</span></td>
+                        `;
+                    tbody.appendChild(row);
+                });
+
+            } catch (error) {
+                console.error('Грешка при зареждане на справката:', error);
+                tbody.innerHTML = '<tr><td colspan="3" style="text-align: center; color: red;">Грешка при свързване със сървъра!</td></tr>';
+            }
+        }
+
+        // Зареждаме справката автоматично при отваряне на страницата
+        window.onload = loadReport;
+    </script>
+
+    <script src="js/app.js"></script>
+</body>
+</html>

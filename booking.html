@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cineverse - Резервация</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header>
+        <a href="index.html"><img src="photos/logo.png" class="logo" height="70px"> </a>
+        <nav>
+            <ul>
+                <li><a href="offers.html">Оферти</a></li>
+                <li><a href="imax.html">IMAX</a></li>
+                <li><a href="news.html">Новини</a></li>
+                <li><a href="program.html">Програма</a></li>
+                <li><a href="contacts.html">Контакти</a></li>
+            </ul>
+        </nav>
+        <div class="nav-actions">
+            <a href="register.html" class="btn">Регистрация</a>
+            <a href="login.html" class="btn" style="background: transparent; border: 1px solid var(--accent-blue);">Вход</a>
+            <div class="dropdown">
+                <button class="dropbtn">BG</button>
+                <div class="dropdown-content">
+                    <a href="#">EN</a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="booking-page-content">
+        <h1 class="booking-title">Резервация за филм</h1>
+
+        <div class="booking-layout">
+
+            <aside class="booking-sidebar">
+                <h3>Майкъл</h3>
+                <div class="booking-info-row"><div class="booking-info-label">Кино:</div><div class="booking-info-value">Cineverse</div></div>
+                <div class="booking-info-row"><div class="booking-info-label">Дата:</div><div class="booking-info-value">05/23/2026</div></div>
+                <div class="booking-info-row"><div class="booking-info-label">Час:</div><div class="booking-info-value">14:30</div></div>
+
+                <div class="booking-form-group">
+                    <label>Изберете брой билети:</label>
+                    <select id="ticketCount" class="booking-select">
+                        <option value="1">1</option>
+                        <option value="2" selected>2</option>
+                        <option value="3">3</option>
+                        <option value="4">4</option>
+                    </select>
+                </div>
+
+                <div class="booking-form-group">
+                    <label>Изберете тип билет:</label>
+                    <select class="booking-select">
+                        <option>Стандартен - 6.00 €</option>
+                        <option>Ученически - 4.00 €</option>
+                    </select>
+                </div>
+
+                <div class="booking-form-group">
+                    <label>Изберете храна и напитки:</label>
+                    <div class="food-checkboxes">
+                        <label class="food-item"><input type="checkbox" class="food-cb" value="3.00"> Пуканки - 3.00 €</label>
+                        <label class="food-item"><input type="checkbox" class="food-cb" value="2.20"> Кока-кола - 2.20 €</label>
+                        <label class="food-item"><input type="checkbox" class="food-cb" value="3.50"> Начос - 3.50 €</label>
+                        <label class="food-item"><input type="checkbox" class="food-cb" value="1.00"> Минерална вода - 1.00 €</label>
+                    </div>
+                </div>
+
+                <div class="booking-total">Обща сума: <span id="totalPrice">12.00</span> €</div>
+
+                <button id="btnReserve" class="btn btn-full" style="background-color: #2a4393;">Резервирай</button>
+                <p id="bookingMsg" style="text-align: center; margin-top: 10px; font-size: 13px;"></p>
+            </aside>
+
+            <section class="booking-seats-panel">
+                <h3>Изберете места</h3>
+                <div class="cinema-screen">Екран</div>
+
+                <div class="seats-matrix" id="seatMatrix"></div>
+
+                <div class="seats-legend">
+                    <div class="legend-item"><div class="legend-box box-free"></div> Свободно</div>
+                    <div class="legend-item"><div class="legend-box box-taken"></div> Заето</div>
+                    <div class="legend-item"><div class="legend-box box-selected"></div> Избрано</div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <div class="footer-container">
+
+            <div class="footer-col">
+                <h4>Contacts:</h4>
+                <p>
+                    Email:<br>
+                    cineverse@gmail.com
+                </p>
+                <p>
+                    Phone:<br>
+                    +0878389126
+                </p>
+            </div>
+
+            <div class="footer-col">
+                <h4>Socials:</h4>
+                <a href="#">
+                    <i class="fa-brands fa-facebook footer-icon"></i>
+                    Cineverse - another world
+                </a>
+                <a href="#">
+                    <i class="fa-brands fa-instagram footer-icon"></i>
+                    Cineverse_Bulgaria
+                </a>
+                <a href="#">
+                    <i class="fa-brands fa-twitter footer-icon"></i>
+                    Cineverse_experience
+                </a>
+            </div>
+
+            <div class="footer-col">
+                <h4>For us:</h4>
+                <a href="#">About us</a>
+                <a href="#">Careers</a>
+            </div>
+
+            <div class="footer-col">
+                <h4>Information:</h4>
+                <a href="#">Privacy policy</a>
+                <a href="#">Terms of Service</a>
+            </div>
+
+        </div>
+    </footer>
+
+    <script>
+        const API_URL = 'http://localhost:3000/api';
+        const showtimeId = 1; // За примера приемаме, че резервираме за първата прожекция
+        const baseTicketPrice = 6.00;
+
+        let selectedSeats = [];
+        let maxSeats = parseInt(document.getElementById('ticketCount').value);
+
+        // 1. Генериране на решетката с места (от A1 до E11)
+        const seatMatrix = document.getElementById('seatMatrix');
+        const rows = ['A', 'B', 'C', 'D', 'E'];
+
+        async function loadSeats() {
+            try {
+                // Питаме бекенда: "Кои места са заети за тази прожекция?"
+                const response = await fetch(`${API_URL}/bookings/${showtimeId}`);
+                const takenSeats = await response.json();
+
+                // Изчертаваме местата
+                rows.forEach(row => {
+                    for (let i = 1; i <= 11; i++) {
+                        const seatId = `${row}${i}`;
+                        const btn = document.createElement('button');
+                        btn.classList.add('seat-btn');
+                        btn.innerText = seatId;
+
+                        if (takenSeats.includes(seatId)) {
+                            btn.classList.add('taken');
+                        } else {
+                            btn.addEventListener('click', () => toggleSeat(btn, seatId));
+                        }
+                        seatMatrix.appendChild(btn);
+                    }
+                });
+            } catch (err) {
+                console.error("Грешка при зареждане на местата:", err);
+            }
+        }
+
+        // 2. Логика за избиране на място
+        function toggleSeat(btn, seatId) {
+            if (btn.classList.contains('selected')) {
+                btn.classList.remove('selected');
+                selectedSeats = selectedSeats.filter(s => s !== seatId);
+            } else {
+                if (selectedSeats.length >= maxSeats) {
+                    alert(`Вече избрахте максималния брой места (${maxSeats}).`);
+                    return;
+                }
+                btn.classList.add('selected');
+                selectedSeats.push(seatId);
+            }
+            updateTotal();
+        }
+
+        // 3. Обновяване на общата сума (билети + храна)
+        function updateTotal() {
+            let total = selectedSeats.length * baseTicketPrice;
+            document.querySelectorAll('.food-cb:checked').forEach(cb => {
+                total += parseFloat(cb.value);
+            });
+            document.getElementById('totalPrice').innerText = total.toFixed(2);
+        }
+
+        // Следим ако потребителят смени бройката билети или храната
+        document.getElementById('ticketCount').addEventListener('change', (e) => {
+            maxSeats = parseInt(e.target.value);
+        });
+        document.querySelectorAll('.food-cb').forEach(cb => {
+            cb.addEventListener('change', updateTotal);
+        });
+
+        // 4. Изпращане на резервацията към базата данни
+        document.getElementById('btnReserve').addEventListener('click', async () => {
+            if (selectedSeats.length !== maxSeats) {
+                alert(`Моля, изберете точно ${maxSeats} места от схемата.`);
+                return;
+            }
+
+            const msg = document.getElementById('bookingMsg');
+            const total = parseFloat(document.getElementById('totalPrice').innerText);
+
+            try {
+                // Пращаме POST заявка към сървъра
+                const response = await fetch(`${API_URL}/bookings`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        userId: 1, // Засега хардкоднат тестов потребител
+                        showtimeId: showtimeId,
+                        seats: selectedSeats,
+                        totalPrice: total
+                    })
+                });
+
+                if (response.ok) {
+                    msg.style.color = "lime";
+                    msg.innerText = "Успешно! Прехвърляне към плащане...";
+                    setTimeout(() => window.location.href = 'payment.html', 1500);
+                } else {
+                    msg.style.color = "red";
+                    msg.innerText = "Грешка при резервация.";
+                }
+            } catch (err) {
+                console.error(err);
+            }
+        });
+
+        // Стартираме генерирането на местата при зареждане на страницата
+        loadSeats();
+    </script>
+
+    <script src="js/app.js"></script>
+</body>
+</html>
